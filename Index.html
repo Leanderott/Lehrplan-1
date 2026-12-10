@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOIR — Black & Gold Study Planner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root{
+ --bg:#0b0b0c;
+ --panel:#151515;
+ --panel2:#1d1c19;
+ --line:#302d27;
+ --white:#f5f2eb;
+ --muted:#9a968d;
+ --gold:#c7a66c;
+ --gold-light:#e4cc9f;
+ --gold-dark:#3a3020;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:'DM Sans',sans-serif;min-height:100vh;
+}
+header,main{max-width:1100px;margin:auto;padding-left:25px;padding-right:25px}
+header{padding-top:40px;padding-bottom:25px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:13px;letter-spacing:7px;color:var(--gold);font-weight:700}
+.clock{font-size:12px;color:var(--muted)}
+.hero{margin:55px 0 30px}
+h1{font:500 clamp(45px,7vw,75px)/1.02 'Playfair Display';margin:0}
+h1 span{color:var(--gold);font-style:italic}
+.hero p{font-size:13px;color:var(--muted);margin-top:15px}
+main{padding-top:5px;padding-bottom:70px}
+.section{font-size:10px;letter-spacing:3px;color:var(--gold);
+ margin:30px 0 15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.panel,.day{
+ background:linear-gradient(145deg,#191919,#121212);
+ border:1px solid var(--line);border-radius:14px
+}
+.stat{padding:19px}
+.stat small{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.stat strong{display:block;font-size:28px;font-weight:500;margin:9px 0}
+.bar{height:4px;background:#35312b;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:var(--gold);width:0;transition:.3s}
+.quote{margin:25px 0;padding:15px 19px;border-left:2px solid var(--gold);
+ font:italic 17px 'Playfair Display';color:#c6bba7}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{
+ background:#1b1a18;border:1px solid var(--line);
+ color:var(--muted);padding:10px 15px;border-radius:8px;
+ font-size:11px;cursor:pointer;font-family:inherit;transition:.2s
+}
+button:hover,button.active{border-color:var(--gold);color:var(--gold)}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.day{overflow:hidden}
+.day-head{padding:19px 20px;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center}
+.day-head h2{font:500 25px 'Playfair Display';margin:0}
+.day-head small{color:var(--muted);font-size:10px}
+.day-number{color:var(--gold);font:27px 'Playfair Display'}
+.day-content{padding:15px 19px}
+.event{background:#282219;border:1px solid #493a26;
+ padding:13px;border-radius:9px;margin-bottom:15px}
+.event b{font-size:11px;color:var(--gold-light)}
+.event small{display:block;color:#b9a98c;font-size:10px;margin-top:5px;line-height:1.6}
+.task{display:flex;gap:12px;align-items:flex-start;padding:15px 0;
+ border-bottom:1px solid #2a2824}
+.task:last-of-type{border:0}
+.task input{appearance:none;flex-shrink:0;width:19px;height:19px;
+ border:1px solid #746a56;border-radius:5px;cursor:pointer;margin:1px 0 0}
+.task input:checked{background:var(--gold);border-color:var(--gold)}
+.task input:checked:after{content:'✓';display:block;text-align:center;color:#111;font-weight:bold}
+.task label{flex:1;cursor:pointer}
+.task b{display:block;font-size:13px;font-weight:500;line-height:1.5}
+.task small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.task.done b{text-decoration:line-through;color:#777}
+.task-time{font-size:11px;color:var(--gold);white-space:nowrap;padding-top:3px}
+.subject{display:block;font-size:9px;letter-spacing:1.5px;margin-bottom:5px}
+.fr{color:#d6a5af}.en{color:#9bb7d5}
+.nw{color:#a7c7a0}.phy{color:#c1b0d7}
+.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.subject-card{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.subject-card b{display:block;font-size:12px;margin:9px 0 5px}
+.subject-card small{font-size:10px;color:var(--muted)}
+.add{display:flex;gap:8px;flex-wrap:wrap}
+.add input,.add select{
+ background:#1b1a18;border:1px solid var(--line);
+ color:white;padding:11px;border-radius:8px;font-size:12px
+}
+.add input[type=text]{flex:1;min-width:150px}
+.add button{background:var(--gold);color:#17130d;font-weight:700;border:0}
+.reset{color:#d49a91}
+footer{text-align:center;padding:35px;color:#777064;font-size:10px;letter-spacing:4px}
+@media(max-width:700px){
+ header{padding:27px 18px}
+ main{padding:5px 16px 50px}
+ .days{grid-template-columns:1fr}
+ .subjects{grid-template-columns:1fr 1fr}
+ .stats{gap:7px}
+ .stat{padding:13px}
+ .stat strong{font-size:22px}
+ .task-time{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header>
+ <nav><div class="logo">N O I R.</div><div class="clock" id="clock"></div></nav>
+ <div class="hero">
+  <h1>Focus.<br><span>And flourish.</span></h1>
+  <p>11 — 14 December 2026 &nbsp; / &nbsp; Your personal study space</p>
+ </div>
+</header>
+<main>
+ <div class="section">01 — Overview</div>
+ <div class="stats">
+  <div class="panel stat"><small>COMPLETED</small><strong id="completed">0</strong><small>Tasks finished</small></div>
+  <div class="panel stat"><small>REMAINING</small><strong id="remaining">0</strong><small>Keep going</small></div>
+  <div class="panel stat"><small>PROGRESS</small><strong id="percent">0%</strong><div class="bar"><div id="allBar"></div></div></div>
+ </div>
+ <div class="quote">"Consistency creates results. One day at a time."</div>
+
+ <div class="section">02 — Your schedule</div>
+ <div class="filters">
+  <button class="active" data-filter="all">All subjects</button>
+  <button data-filter="fr">Français</button>
+  <button data-filter="en">English</button>
+  <button data-filter="nw">Science</button>
+  <button data-filter="phy">Physics</button>
+ </div>
+ <div class="days" id="days"></div>
+
+ <div class="section">03 — Your subjects</div>
+ <div class="subjects">
+  <div class="subject-card"><span class="fr">✧</span><b>Français</b><small>Grammar · Writing · Reading</small></div>
+  <div class="subject-card"><span class="en">◈</span><b>English</b><small>Speaking · Analysis</small></div>
+  <div class="subject-card"><span class="nw">⌬</span><b>Naturwissenschaften</b><small>Presentation · Speaking</small></div>
+  <div class="subject-card"><span class="phy">∑</span><b>Physik</b><small>Formulas · Units</small></div>
+ </div>
+
+ <div class="section">04 — Add your own task</div>
+ <div class="panel" style="padding:17px">
+  <div class="add">
+   <input type="text" id="newTask" placeholder="Add a new task...">
+   <select id="newSubject">
+    <option value="fr">Français</option><option value="en">English</option>
+    <option value="nw">Naturwissenschaften</option><option value="phy">Physik</option>
+   </select>
+   <select id="newDay">
+    <option value="0">Friday</option><option value="1">Saturday</option>
+    <option value="2">Sunday</option><option value="3">Monday</option>
+   </select>
+   <input type="time" id="newStart" value="17:00">
+   <input type="time" id="newEnd" value="18:00">
+   <button id="addTask">+ ADD</button>
+  </div>
+ </div>
+
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:25px;gap:10px">
+  <small style="color:var(--muted)">Automatically saved on this device.</small>
+  <button class="reset" id="reset">Reset all ↺</button>
+ </div>
+</main>
+<footer>NOIR STUDY CLUB · BLACK & GOLD EDITION</footer>
+
+<script>
+const initial=[
+{day:"Friday",date:"11 DEC",event:"16:30 — FRISÖRTERMIN",detail:"Hin- und Rückfahrt einplanen. Vorher genug Zeit zum Lernen.",tasks:[
+["nw","Präsentation einmal komplett laut durchsprechen","13:00","14:00"],
+["fr","Plus-que-parfait: Bildung und Verwendung lernen","14:15","15:30"]
+]},
+{day:"Saturday",date:"12 DEC",event:"11:00–13:00 — BADMINTON",detail:"Training inklusive Hin- und Rückfahrt freihalten.",tasks:[
+["fr","Vokabeln Seite 164–166 lernen","09:00","10:15"],
+["phy","Volt, Watt und Ampere verstehen und unterscheiden","14:30","15:30"],
+["fr","L'accord du participe passé: Regeln und Übungen","15:45","16:45"],
+["en","Fast Fashion: PRO und CONTRA Argumente","16:45","17:15"]
+]},
+{day:"Sunday",date:"13 DEC",event:"FOCUS DAY",detail:"Längere Lernblöcke mit ausreichend Erholung.",tasks:[
+["fr","Blog schreiben: Einleitung, Hauptteil, Schluss","10:00","11:15"],
+["fr","L'Europe: Fakten und Begriffe lernen","11:30","12:15"],
+["fr","Médiation: Text sinngemäß vermitteln","12:15","12:45"],
+["en","Pollution: Ursachen, Folgen und Lösungen","14:00","15:00"],
+["en","Bilder beschreiben und analysieren","15:15","16:15"],
+["nw","Präsentation ohne Karteikarten frei üben","16:30","17:15"]
+]},
+{day:"Monday",date:"14 DEC",event:"FINAL REVISION",detail:"Alles festigen und Prüfungssituationen simulieren.",tasks:[
+["fr","Vokabeln Seite 167–169 lernen","14:00","15:00"],
+["fr","Lire: Leseverstehen üben","15:00","15:30"],
+["fr","Grammatik: beide Regeln wiederholen","15:30","15:45"],
+["en","Mündliche Prüfung simulieren","16:00","17:15"],
+["phy","Formeln aufschreiben und Aufgaben lösen","17:30","18:30"],
+["nw","Präsentation ein letztes Mal komplett halten","18:30","19:00"]
+]}
+];
+
+const KEY="noir-black-gold-v3";
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let days=saved.days||initial.map(d=>({...d,tasks:d.tasks.map(t=>[...t])}));
+let checked=saved.checked||{};
+let filter="all";
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify({days,checked}));
+}
+function update(){
+ let total=days.reduce((a,d)=>a+d.tasks.length,0);
+ let count=Object.values(checked).filter(Boolean).length;
+ let p=total?Math.round(count/total*100):0;
+ document.getElementById("completed").textContent=count;
+ document.getElementById("remaining").textContent=total-count;
+ document.getElementById("percent").textContent=p+"%";
+ document.getElementById("allBar").style.width=p+"%";
+}
+function render(){
+ let root=document.getElementById("days");
+ root.innerHTML="";
+ days.forEach((d,i)=>{
+  if(filter!=="all"&&!d.tasks.some(t=>t[0]===filter))return;
+  let card=document.createElement("section");card.className="day";
+  let head=document.createElement("div");head.className="day-head";
+  let title=document.createElement("div");
+  let h=document.createElement("h2");h.textContent=d.day;
+  let date=document.createElement("small");date.textContent=d.date;
+  title.append(h,date);
+  let num=document.createElement("span");num.className="day-number";num.textContent="0"+(i+1);
+  head.append(title,num);card.append(head);
+  let body=document.createElement("div");body.className="day-content";
+  let event=document.createElement("div");event.className="event";
+  let eb=document.createElement("b");eb.textContent="✦ "+d.event;
+  let es=document.createElement("small");es.textContent=d.detail;
+  event.append(eb,es);body.append(event);
+  d.tasks.forEach((t,j)=>{
+   if(filter!=="all"&&filter!==t[0])return;
+   let id=i+"-"+j;
+   let row=document.createElement("div");row.className="task"+(checked[id]?" done":"");
+   let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checked[id];
+   cb.onchange=()=>{checked[id]=cb.checked;save();render()};
+   let label=document.createElement("label");
+   let tag=document.createElement("span");tag.className="subject "+t[0];
+   tag.textContent={fr:"FRANZÖSISCH",en:"ENGLISH",nw:"NATURWISSENSCHAFTEN",phy:"PHYSIK"}[t[0]];
+   let b=document.createElement("b");b.textContent=t[1];
+   let small=document.createElement("small");small.textContent="Lerneinheit";
+   label.append(tag,b,small);
+   let time=document.createElement("span");time.className="task-time";
+   time.textContent=t[2]+" – "+t[3];
+   row.append(cb,label,time);body.append(row);
+  });
+  let count=d.tasks.filter((t,j)=>checked[i+"-"+j]).length;
+  let bar=document.createElement("div");bar.className="bar";
+  let fill=document.createElement("div");
+  fill.style.width=(d.tasks.length?count/d.tasks.length*100:0)+"%";
+  bar.append(fill);body.append(bar);
+  card.append(body);root.append(card);
+ });
+ update();
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
+ filter=b.dataset.filter;
+ document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");render();
+});
+document.getElementById("addTask").onclick=()=>{
+ let title=document.getElementById("newTask").value.trim();
+ let start=document.getElementById("newStart").value;
+ let end=document.getElementById("newEnd").value;
+ if(!title||!start||!end||end<=start){alert("Bitte Aufgabe und gültige Uhrzeiten eingeben.");return}
+ let d=Number(document.getElementById("newDay").value);
+ days[d].tasks.push([document.getElementById("newSubject").value,title,start,end]);
+ document.getElementById("newTask").value="";
+ save();render();
+};
+document.getElementById("newTask").onkeydown=e=>{if(e.key==="Enter")document.getElementById("addTask").click()};
+document.getElementById("reset").onclick=()=>{
+ if(confirm("Alle Häkchen und eigenen Aufgaben zurücksetzen?")){
+  days=initial.map(d=>({...d,tasks:d.tasks.map(t=>[...t])}));
+  checked={};save();render();
+ }
+};
+function clock(){
+ document.getElementById("clock").textContent=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+}
+clock();setInterval(clock,30000);render();
+</script>
+</body>
+</html>
